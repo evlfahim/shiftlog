@@ -34,7 +34,7 @@ Core logic (sessions, tasks, outcomes, export) lives in a framework-agnostic 'co
 - [x] 3. Implement core session API: start/stop/manual-entry sessions with duration calc; add unit tests
 - [x] 4. Implement task lifecycle (pending/in-progress/done, overdue flag) in core; add unit tests
 - [x] 5. Implement outcome capture: link outcomes to sessions and tasks; add unit tests
-- [ ] 6. Implement notes integration: read/write local markdown notes and link sessions to them; add unit tests
+- [x] 6. Implement notes integration: read/write local markdown notes and link sessions to them; add unit tests
 - [ ] 7. Implement weekly export (Markdown + CSV) of sessions, tasks, outcomes; add unit tests
 - [ ] 8. Build Fastify API exposing core endpoints (sessions, tasks, outcomes, export); add API smoke test
 - [ ] 9. Build vanilla frontend: session timer, task list, calendar week view, notes panel; verify in browser

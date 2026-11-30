@@ -11,3 +11,5 @@ export { addOutcome, getOutcome, listOutcomes, updateOutcome, deleteOutcome } fr
 export type { OutcomeWithLinks } from './outcomes.js';
 export { createTask, getTask, listTasks, setTaskStatus, setTaskDueDate, updateTaskTitle, deleteTask } from './tasks.js';
 export type { TaskWithMeta } from './tasks.js';
+export { createNote, getNote, listNotes, readNote, writeNote, deleteNote, linkSessionNote, unlinkSessionNote, listSessionNotes, listNoteSessions } from './notes.js';
+export type { NoteWithContent } from './notes.js';
