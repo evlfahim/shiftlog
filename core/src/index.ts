@@ -7,5 +7,7 @@ export function hello(): string {
 }
 export { startSession, stopSession, addManualSession, getSession, listSessions, deleteSession } from './sessions.js';
 export type { StartSessionInput, ManualSessionInput, SessionWithDuration } from './sessions.js';
+export { addOutcome, getOutcome, listOutcomes, updateOutcome, deleteOutcome } from './outcomes.js';
+export type { OutcomeWithLinks } from './outcomes.js';
 export { createTask, getTask, listTasks, setTaskStatus, setTaskDueDate, updateTaskTitle, deleteTask } from './tasks.js';
 export type { TaskWithMeta } from './tasks.js';
