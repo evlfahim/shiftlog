@@ -29,7 +29,7 @@ TypeScript + Node (Fastify) + SQLite (better-sqlite3) + vanilla HTML/CSS/JS fron
 Core logic (sessions, tasks, outcomes, export) lives in a framework-agnostic 'core' package with a typed API (addSession, closeSession, linkNote, exportWeek); the web UI is a thin shell over it, so it can be wrapped as a VS Code extension or browser extension by importing the core and swapping the UI.
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, TypeScript, vitest, Fastify; add 'core' and 'web' folders; run 'npm test' to verify test runner works
+- [x] 1. Scaffold project: npm init, TypeScript, vitest, Fastify; add 'core' and 'web' folders; run 'npm test' to verify test runner works
 - [ ] 2. Define core data model (sessions, tasks, outcomes, notes) and SQLite schema in core; write migration and a smoke test
 - [ ] 3. Implement core session API: start/stop/manual-entry sessions with duration calc; add unit tests
 - [ ] 4. Implement task lifecycle (pending/in-progress/done, overdue flag) in core; add unit tests
