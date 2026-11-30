@@ -1,5 +1,73 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShiftLog</title></head>
-<body><h1>ShiftLog</h1><p>Frontend coming in step 9.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftLog</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>ShiftLog</h1>
+  <div class="header-actions">
+    <button id="export-md">Export MD</button>
+    <button id="export-csv">Export CSV</button>
+    <button id="theme-toggle" title="Toggle dark mode">🌙</button>
+  </div>
+</header>
+<main>
+  <section id="timer-panel" class="card">
+    <h2>Session</h2>
+    <div id="active-session"></div>
+    <form id="start-form">
+      <input id="session-title" placeholder="What are you working on?" required>
+      <select id="session-task"><option value="">— no task —</option></select>
+      <button type="submit">Start</button>
+    </form>
+    <form id="manual-form">
+      <input id="manual-title" placeholder="Manual session title" required>
+      <input id="manual-start" type="datetime-local" required>
+      <input id="manual-end" type="datetime-local" required>
+      <button type="submit">Add</button>
+    </form>
+    <div id="sessions-list"></div>
+  </section>
+
+  <section id="tasks-panel" class="card">
+    <h2>Tasks</h2>
+    <form id="task-form">
+      <input id="task-title" placeholder="New task" required>
+      <input id="task-due" type="date">
+      <button type="submit">Add</button>
+    </form>
+    <div id="tasks-list"></div>
+  </section>
+
+  <section id="calendar-panel" class="card">
+    <h2>This week</h2>
+    <div id="week-nav">
+      <button id="week-prev">←</button>
+      <span id="week-label"></span>
+      <button id="week-next">→</button>
+    </div>
+    <div id="week-grid"></div>
+  </section>
+
+  <section id="notes-panel" class="card">
+    <h2>Notes</h2>
+    <form id="note-form">
+      <input id="note-title" placeholder="Note title" required>
+      <button type="submit">New</button>
+    </form>
+    <div id="notes-list"></div>
+    <div id="note-editor" class="hidden">
+      <h3 id="note-editor-title"></h3>
+      <textarea id="note-content" rows="10"></textarea>
+      <button id="note-save">Save</button>
+      <button id="note-close">Close</button>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
 </html>

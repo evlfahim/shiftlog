@@ -1,0 +1,59 @@
+:root {
+  --bg:#f6f7fb; --card:#fff; --text:#1c2333; --muted:#5b6478; --border:#e2e6ef;
+  --accent:#3b6ef6; --accent-text:#fff; --danger:#d64545; --warn:#b45309; --ok:#15803d;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+[data-theme="dark"] {
+  --bg:#0f1420; --card:#1a2130; --text:#e6e9f2; --muted:#8b94a8; --border:#2a3347;
+  --accent:#5b8cff; --accent-text:#0b1020; --danger:#ff7a7a; --warn:#fbbf24; --ok:#4ade80;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+header { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border); background:var(--card); position:sticky; top:0; z-index:10; }
+h1 { font-size:1.25rem; margin:0; }
+h2 { font-size:1rem; margin:0 0 10px; }
+.header-actions { display:flex; gap:8px; }
+main { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; padding:16px; max-width:1400px; margin:0 auto; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:var(--shadow); }
+form { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+input,select,textarea,button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+button { background:var(--accent); color:var(--accent-text); border:none; cursor:pointer; font-weight:600; }
+button:hover { filter:brightness(1.08); }
+button.secondary { background:transparent; color:var(--text); border:1px solid var(--border); }
+button.danger { background:transparent; color:var(--danger); border:1px solid var(--danger); }
+.hidden { display:none !important; }
+.muted { color:var(--muted); font-size:.85rem; }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.72rem; font-weight:700; text-transform:uppercase; }
+.badge.pending { background:#f3e8ff; color:#6b21a8; }
+.badge.in_progress { background:#dbeafe; color:#1e40af; }
+.badge.done { background:#dcfce7; color:#166534; }
+.badge.overdue { background:#fee2e2; color:#991b1b; }
+[data-theme="dark"] .badge.pending { background:#3b2a5a; color:#d8b4fe; }
+[data-theme="dark"] .badge.in_progress { background:#1e3a5f; color:#93c5fd; }
+[data-theme="dark"] .badge.done { background:#14532d; color:#86efac; }
+[data-theme="dark"] .badge.overdue { background:#4c1d1d; color:#fca5a5; }
+.item { padding:8px; border-bottom:1px solid var(--border); }
+.item:last-child { border-bottom:none; }
+.item-row { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.item-title { font-weight:600; }
+.item-meta { font-size:.78rem; color:var(--muted); margin-top:2px; }
+.item-actions { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+#active-session { padding:10px; border-radius:8px; background:var(--bg); border:1px dashed var(--border); margin-bottom:10px; }
+#active-session .elapsed { font-size:1.6rem; font-weight:700; font-variant-numeric:tabular-nums; }
+#week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.day { border:1px solid var(--border); border-radius:8px; padding:6px; min-height:90px; background:var(--bg); }
+.day h4 { margin:0 0 4px; font-size:.72rem; text-transform:uppercase; color:var(--muted); text-align:center; }
+.day.today { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.day .dot { display:block; font-size:.68rem; padding:2px 4px; border-radius:4px; background:var(--card); margin-bottom:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#week-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+#week-label { font-weight:600; }
+#note-editor { margin-top:10px; border-top:1px solid var(--border); padding-top:10px; }
+#note-content { width:100%; font-family:ui-monospace,monospace; }
+@media (max-width:640px) {
+  main { grid-template-columns:1fr; padding:10px; gap:10px; }
+  header { padding:10px 12px; }
+  #week-grid { grid-template-columns:repeat(7,1fr); gap:3px; }
+  .day { min-height:60px; padding:4px; }
+  .day .dot { font-size:.6rem; }
+}

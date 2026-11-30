@@ -210,11 +210,21 @@ export function buildServer(opts: ServerOptions = {}): FastifyInstance {
 
   // serve the vanilla frontend
   const webDir = path.resolve(__dirname, '../../web');
+  const mime: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
   app.get('/', async (_req, reply) => {
     const file = path.join(webDir, 'index.html');
     if (!fs.existsSync(file)) return reply.status(404).send({ error: 'web/index.html not found' });
     reply.type('text/html');
     return fs.readFileSync(file, 'utf8');
+  });
+  app.get('/:file(.*\\.(css|js|svg|png|ico))', async (req, reply) => {
+    const name = (req.params as any).file;
+    const file = path.join(webDir, name);
+    if (!file.startsWith(webDir) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      return reply.status(404).send({ error: 'Not found' });
+    }
+    reply.type(mime[path.extname(file)] ?? 'application/octet-stream');
+    return fs.readFileSync(file);
   });
 
   app.addHook('onClose', async () => { db.close(); });

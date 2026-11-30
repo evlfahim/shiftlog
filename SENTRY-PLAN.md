@@ -37,7 +37,7 @@ Core logic (sessions, tasks, outcomes, export) lives in a framework-agnostic 'co
 - [x] 6. Implement notes integration: read/write local markdown notes and link sessions to them; add unit tests
 - [x] 7. Implement weekly export (Markdown + CSV) of sessions, tasks, outcomes; add unit tests
 - [x] 8. Build Fastify API exposing core endpoints (sessions, tasks, outcomes, export); add API smoke test
-- [ ] 9. Build vanilla frontend: session timer, task list, calendar week view, notes panel; verify in browser
+- [x] 9. Build vanilla frontend: session timer, task list, calendar week view, notes panel; verify in browser
 - [ ] 10. Add weekly export button and download; verify exported file contents
 - [ ] 11. Add optional plain-text quick-add parser (e.g. '2h fix login bug') in core; add unit tests
 - [ ] 12. Add dark mode and responsive layout; verify on mobile viewport
