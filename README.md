@@ -1,14 +1,38 @@
 # ShiftLog
 
-A local-first shift/task log that ties work sessions to calendar events and notes and reports **outcomes** (what got done, not just hours), with one-click weekly export.
+**A local-first shift/task log that ties work sessions to calendar events and notes — and reports outcomes (what got done, not just hours), with one-click weekly export.**
+
+![ShiftLog desktop](docs/screenshots/desktop.png)
+
+![ShiftLog mobile](docs/screenshots/mobile.png)
 
 Single-user, zero cloud dependency: SQLite storage + local markdown notes + a vanilla web UI.
 
-## Stack
+## Why ShiftLog?
 
-TypeScript + Node (Fastify) + SQLite (better-sqlite3) + vanilla HTML/CSS/JS frontend (no build step). Core logic lives in a framework-agnostic `core` module with a typed API.
+Generic time trackers log hours; ShiftLog logs **results**. It is built for people who want to know what got done this week, not just how long they worked.
 
-## Quick start
+| Alternative                                   | Gap                                                        | ShiftLog                                                        |
+|-----------------------------------------------|------------------------------------------------------------|-----------------------------------------------------------------|
+| Generic time trackers (hours only)            | No outcomes, no tasks, no notes linkage                    | Outcomes per session, task lifecycle, notes, weekly export      |
+| Conversational-only logs (jdfesa/shift-log)   | No calendar/notes linkage, no export                       | Calendar week view, markdown notes, one-click MD/CSV export     |
+| Flask/single-purpose trackers (ksingh17890, jickooo) | No outcome tracking or weekly rollup                  | Outcome capture + weekly Markdown/CSV rollup                    |
+| Golang/infra-focused logs (eigenShift)        | Ignore personal work sessions                              | Personal sessions, tasks, outcomes, notes — all in one local app |
+
+## Features
+
+- Timed work sessions (start/stop) + manual entry
+- Outcome capture per session/task ("shipped login fix")
+- Calendar: sessions and tasks mapped to dates, weekly grid view
+- Notes: local markdown files, linkable to sessions
+- Weekly export (Markdown + CSV): sessions, durations, tasks, outcomes
+- Task lifecycle: pending → in-progress → done, with overdue flagging
+- Local-first SQLite storage, single-user, zero cloud dependency
+- Optional plain-text quick-add (`2h fix login bug`, `1h30m write docs`) — no LLM required
+- Dark mode + responsive mobile-friendly UI
+- Plugin-ready core: framework-agnostic module with a typed API
+
+## Install & run
 
 ```bash
 npm install
@@ -22,22 +46,11 @@ npm run build
 npm start          # uses dist/, PORT/HOST/SHIFTLOG_DB/SHIFTLOG_NOTES env vars
 ```
 
-Run tests:
+## Tests
 
 ```bash
-npm test           # vitest, 63 tests
+npm test           # vitest — 63 tests (unit + API smoke)
 ```
-
-## How to use
-
-1. **Sessions** — press *Start* to begin a timed session, *Stop* to close it, or use *Manual entry* for past work. Quick-add accepts plain text like `2h fix login bug` or `1h30m write docs`.
-2. **Tasks** — create tasks with a due date; lifecycle is pending → in-progress → done, with an overdue flag when past due.
-3. **Outcomes** — record what was delivered per session/task ("shipped login fix", "wrote 3 docs").
-4. **Calendar** — weekly grid view; sessions and tasks are placed on their dates, with prev/next week navigation and a today highlight.
-5. **Notes** — markdown notes stored as local files; link sessions to notes.
-6. **Weekly export** — download the current week as Markdown or CSV (sessions, durations, tasks, outcomes).
-
-Dark mode toggle is in the header (persisted; defaults to `prefers-color-scheme`). Layout is responsive down to mobile widths.
 
 ## Configuration
 
@@ -74,16 +87,14 @@ stopSession(db, s.id);
 console.log(exportWeekMarkdown(db, new Date()));
 ```
 
-## Wrapping core as a plugin
+## Becoming a plugin
 
-The web UI is a thin shell over `core`. To build a VS Code extension or browser extension:
+The web UI is a thin shell over `core`. To wrap ShiftLog as a VS Code extension or browser extension:
 
 1. Import the core module (e.g. `import { openDb, startSession, ... } from 'shiftlog-core'`).
 2. Point `openDb` at a user-writable path (e.g. `context.globalStorageUri` in VS Code, or the extension's storage area).
 3. Replace the vanilla frontend with the host's UI: a VS Code webview, a sidebar webview, or a browser-extension popup.
 4. Reuse the same API surface for sessions/tasks/outcomes/notes/export — no changes to core needed.
-
-Example VS Code webview sketch:
 
 ```ts
 import { openDb, listSessions, startSession } from 'shiftlog-core';
@@ -97,4 +108,5 @@ const sessions = listSessions(db, {});
 core/src/        framework-agnostic core (db, sessions, tasks, outcomes, notes, export, quickadd, server)
 core/test/       vitest unit + API smoke tests
 web/             vanilla frontend (index.html, style.css, app.js)
+docs/screenshots/  README screenshots
 ```
