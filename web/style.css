@@ -57,3 +57,8 @@ button.danger { background:transparent; color:var(--danger); border:1px solid va
   .day { min-height:60px; padding:4px; }
   .day .dot { font-size:.6rem; }
 }
+
+.export-status { font-size: 0.8rem; color: var(--muted, #666); align-self: center; }
+.export-status.error { color: #d33; }
+.export-status.hidden { display: none; }
+button:disabled { opacity: 0.6; cursor: wait; }

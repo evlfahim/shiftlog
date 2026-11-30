@@ -254,15 +254,41 @@ $('#note-close').onclick = () => $('#note-editor').classList.add('hidden');
 // ---- export ----
 $('#export-md').onclick = () => downloadExport('md');
 $('#export-csv').onclick = () => downloadExport('csv');
+function weekStartISO() {
+  const days = weekRange(weekOffset);
+  return days[0].toISOString().slice(0, 10);
+}
 async function downloadExport(format) {
-  const res = await fetch(`/export/week?format=${format}`);
-  const text = await res.text();
-  const blob = new Blob([text], { type: format === 'csv' ? 'text/csv' : 'text/markdown' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `shiftlog-week-${todayISO()}.${format === 'csv' ? 'csv' : 'md'}`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  const btn = $(format === 'csv' ? '#export-csv' : '#export-md');
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Exporting…';
+  try {
+    const date = weekStartISO();
+    const res = await fetch(`/export/week?format=${format}&date=${date}`);
+    if (!res.ok) throw new Error('Export failed: ' + res.status);
+    const text = await res.text();
+    const blob = new Blob([text], { type: format === 'csv' ? 'text/csv' : 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `shiftlog-week-${date}.${format === 'csv' ? 'csv' : 'md'}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+    showExportStatus(`Exported ${format.toUpperCase()} for week of ${date} (${text.length} bytes)`);
+  } catch (err) {
+    showExportStatus('Export failed: ' + err.message, true);
+  } finally {
+    btn.disabled = false; btn.textContent = orig;
+  }
+}
+let statusTimer = null;
+function showExportStatus(msg, isError = false) {
+  const el = $('#export-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('error', isError);
+  el.classList.remove('hidden');
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => el.classList.add('hidden'), 6000);
 }
 
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
