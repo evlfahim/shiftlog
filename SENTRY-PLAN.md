@@ -30,7 +30,7 @@ Core logic (sessions, tasks, outcomes, export) lives in a framework-agnostic 'co
 
 ## Steps
 - [x] 1. Scaffold project: npm init, TypeScript, vitest, Fastify; add 'core' and 'web' folders; run 'npm test' to verify test runner works
-- [ ] 2. Define core data model (sessions, tasks, outcomes, notes) and SQLite schema in core; write migration and a smoke test
+- [x] 2. Define core data model (sessions, tasks, outcomes, notes) and SQLite schema in core; write migration and a smoke test
 - [ ] 3. Implement core session API: start/stop/manual-entry sessions with duration calc; add unit tests
 - [ ] 4. Implement task lifecycle (pending/in-progress/done, overdue flag) in core; add unit tests
 - [ ] 5. Implement outcome capture: link outcomes to sessions and tasks; add unit tests

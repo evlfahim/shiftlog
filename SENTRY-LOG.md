@@ -1,0 +1,2 @@
+- 2026-11-30 05:02 Step 1 done: Scaffolded ShiftLog: npm project with TypeScript (NodeNext), vitest, Fastify, better-sqlite3, tsx; core/ (src+test) and web/ folders; smoke test passes (2/2) and tsc build succeeds.
+- 2026-11-30 05:10 Step 2 done: Core data model (tasks, sessions, outcomes, notes, session_notes) + SQLite schema with migration runner (user_version), FK enforcement, status CHECK; smoke test passes (5/5 schema tests, 7/7 total); tsc build clean.
