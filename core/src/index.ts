@@ -13,5 +13,7 @@ export { createTask, getTask, listTasks, setTaskStatus, setTaskDueDate, updateTa
 export type { TaskWithMeta } from './tasks.js';
 export { createNote, getNote, listNotes, readNote, writeNote, deleteNote, linkSessionNote, unlinkSessionNote, listSessionNotes, listNoteSessions } from './notes.js';
 export type { NoteWithContent } from './notes.js';
+export { parseQuickAdd, quickAddSession } from './quickadd.js';
+export type { QuickAddParsed, QuickAddOptions } from './quickadd.js';
 export { getWeekRange, exportWeekMarkdown, exportWeekCsv } from './export.js';
 export type { WeekRange } from './export.js';
