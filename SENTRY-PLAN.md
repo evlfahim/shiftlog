@@ -40,5 +40,5 @@ Core logic (sessions, tasks, outcomes, export) lives in a framework-agnostic 'co
 - [x] 9. Build vanilla frontend: session timer, task list, calendar week view, notes panel; verify in browser
 - [x] 10. Add weekly export button and download; verify exported file contents
 - [x] 11. Add optional plain-text quick-add parser (e.g. '2h fix login bug') in core; add unit tests
-- [ ] 12. Add dark mode and responsive layout; verify on mobile viewport
+- [x] 12. Add dark mode and responsive layout; verify on mobile viewport
 - [ ] 13. Write README: how to run locally, how to use, and how to wrap core as a VS Code/browser plugin

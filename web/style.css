@@ -62,3 +62,20 @@ button.danger { background:transparent; color:var(--danger); border:1px solid va
 .export-status.error { color: #d33; }
 .export-status.hidden { display: none; }
 button:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---- Step 12: accessibility + mobile polish ---- */
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (max-width:640px) {
+  header { flex-wrap:wrap; gap:8px; }
+  .header-actions { flex-wrap:wrap; }
+  button, input, select, textarea { min-height:40px; }
+  #week-grid { grid-template-columns:repeat(7,minmax(44px,1fr)); overflow-x:auto; }
+  .day { min-height:70px; }
+  .item-actions button { min-height:36px; }
+  .export-status { width:100%; }
+}
+@media (max-width:380px) {
+  #week-grid { grid-template-columns:repeat(7,minmax(38px,1fr)); }
+  .day .dot { font-size:.55rem; padding:2px; }
+}
